@@ -57,6 +57,19 @@
         "major"
       ],
       "enabled": false
+    },
+    {
+      "description": "PostgreSQL server of the end-to-end test (.github/workflows/ci.yml) stays on major 18: pg_dump in the image comes from Fedora and must not be older than the server – raise it by hand together with the Fedora release that ships the next PostgreSQL client",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "postgres"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
     }
   ]
 }
