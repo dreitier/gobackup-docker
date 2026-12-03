@@ -3,7 +3,8 @@
   "description": "gobackup-docker: Dockerfile base images (tags and digests), the Go modules gobackup is built with (gobackup/go.mod), GitHub Actions, pre-commit hooks. gobackup itself is updated by .github/workflows/update-gobackup.yml (its releases aren't valid Go module versions). PR titles decide the release: build(deps) → patch release (ends up in the published image), ci(deps) → none.",
   "extends": [
     "github>dreitier/shared-ci-components//renovate/default",
-    "github>dreitier/shared-ci-components//renovate/ci-tooling"
+    "github>dreitier/shared-ci-components//renovate/ci-tooling",
+    "github>dreitier/shared-ci-components//renovate/automerge-patch"
   ],
   "postUpdateOptions": [
     "gomodTidy"
