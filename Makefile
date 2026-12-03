@@ -13,6 +13,6 @@ hooks:
 lint:
 	pre-commit run --all-files
 
-# pins the base images to their current digests; Dependabot keeps tags and digests up to date afterwards
+# pins the base images to their current digests; Renovate keeps tags and digests up to date afterwards
 pin-images:
 	.github/scripts/pin-images.py Dockerfile

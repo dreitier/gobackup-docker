@@ -4,7 +4,7 @@
 
 Only the latest release of the image (tag `latest` and the highest `X.Y.Z`) gets security fixes. Fixes are
 released as new image versions; older tags are not rebuilt. The image is rebuilt and scanned with
-[Trivy](https://trivy.dev/) on every release and weekly in CI, Dependabot keeps the base images and the Go
+[Trivy](https://trivy.dev/) on every release and weekly in CI, Renovate keeps the base images and the Go
 modules gobackup is built with up to date.
 
 ## Reporting a vulnerability

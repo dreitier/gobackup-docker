@@ -1,8 +1,8 @@
 // Builds gobackup from source with current dependencies, see ../Dockerfile.
 // - gobackup itself is updated by .github/workflows/update-gobackup.yml together with ARG GOBACKUP_VERSION in the
 //   Dockerfile: upstream's module path has no /v3 suffix, so its releases can only be required by commit
-//   (pseudo-version) and Dependabot can't see them
-// - all other modules are updated by Dependabot (.github/dependabot.yml)
+//   (pseudo-version) – not tracked by Renovate (renovate.json)
+// - all other modules are updated by Renovate (renovate.json)
 module github.com/dreitier/gobackup-docker/gobackup
 
 go 1.26.10

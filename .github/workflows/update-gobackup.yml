@@ -1,6 +1,6 @@
 name: Update gobackup
 
-# gobackup is built from source with the dependency versions of gobackup/go.mod. Dependabot keeps the dependencies
+# gobackup is built from source with the dependency versions of gobackup/go.mod. Renovate keeps the dependencies
 # current, but can't track gobackup itself: upstream's module path has no /v3 suffix, so its releases can only be
 # required by commit (pseudo-version). This workflow checks the latest gobackup release daily and opens (or updates)
 # a PR that pins the release commit in gobackup/go.mod and sets GOBACKUP_VERSION in the Dockerfile.

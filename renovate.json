@@ -1,0 +1,61 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "gobackup-docker: Dockerfile base images (tags and digests), the Go modules gobackup is built with (gobackup/go.mod), GitHub Actions, pre-commit hooks. gobackup itself is updated by .github/workflows/update-gobackup.yml (its releases aren't valid Go module versions). PR titles decide the release: build(deps) → patch release (ends up in the published image), ci(deps) → none.",
+  "extends": [
+    "github>dreitier/shared-ci-components//renovate/default",
+    "github>dreitier/shared-ci-components//renovate/ci-tooling"
+  ],
+  "postUpdateOptions": [
+    "gomodTidy"
+  ],
+  "packageRules": [
+    {
+      "description": "Base images and the Go modules of gobackup/go.mod end up in the published image → build(deps): patch release",
+      "matchManagers": [
+        "dockerfile",
+        "gomod"
+      ],
+      "semanticCommitType": "build"
+    },
+    {
+      "description": "gobackup itself is a tool dependency, all other modules are indirect ones – update those too",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchDepTypes": [
+        "indirect"
+      ],
+      "enabled": true
+    },
+    {
+      "description": "All Go modules in one pull request",
+      "matchManagers": [
+        "gomod"
+      ],
+      "groupName": "Go dependencies"
+    },
+    {
+      "description": "Pinned to a release commit by .github/workflows/update-gobackup.yml",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchPackageNames": [
+        "github.com/gobackup/gobackup"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "azblob 1.x changed the API gobackup uses (GetSASURL); stays at 0.6.x until upstream migrates",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchPackageNames": [
+        "github.com/Azure/azure-sdk-for-go/sdk/storage/azblob"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
+    }
+  ]
+}
