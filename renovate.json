@@ -3,7 +3,8 @@
   "description": "gobackup-docker: Dockerfile base images (tags and digests), the Go modules gobackup is built with (gobackup/go.mod), GitHub Actions, pre-commit hooks. gobackup itself is updated by .github/workflows/update-gobackup.yml (its releases aren't valid Go module versions). PR titles decide the release: build(deps) → patch release (ends up in the published image), ci(deps) → none.",
   "extends": [
     "github>dreitier/shared-ci-components//renovate/default",
-    "github>dreitier/shared-ci-components//renovate/ci-tooling"
+    "github>dreitier/shared-ci-components//renovate/ci-tooling",
+    "github>dreitier/shared-ci-components//renovate/automerge-patch"
   ],
   "postUpdateOptions": [
     "gomodTidy"
@@ -35,6 +36,16 @@
       "groupName": "Go dependencies"
     },
     {
+      "description": "No major updates of Go modules: a new major is a different module path (…/v2), and gobackup's own code decides which one it imports – requiring it here changes nothing or breaks go mod tidy (replace directives)",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
+    },
+    {
       "description": "Pinned to a release commit by .github/workflows/update-gobackup.yml",
       "matchManagers": [
         "gomod"
@@ -56,6 +67,34 @@
         "major"
       ],
       "enabled": false
+    },
+    {
+      "description": "PostgreSQL server of the end-to-end test (.github/workflows/ci.yml) stays on major 18: pg_dump in the image comes from Fedora and must not be older than the server – raise it by hand together with the Fedora release that ships the next PostgreSQL client",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "postgres"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Fedora base image: the tag of the next release exists months before it is stable (46 was a beta on 2026-12-03) and the registry doesn't tell the two apart – a new major only becomes a PR after ticking it in the Dependency Dashboard. Digest updates of the current release come as usual",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "fedora",
+        "registry.fedoraproject.org/fedora",
+        "docker.io/library/fedora"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "dependencyDashboardApproval": true
     }
   ]
 }
