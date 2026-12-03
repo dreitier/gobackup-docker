@@ -70,8 +70,12 @@ COPY mongodb.repo /etc/yum.repos.d/mongodb.repo
 # curl, sed: not used by gobackup itself, but by restore scripts running in this image (download a backup,
 # filter a SQL dump before piping it to psql); installed explicitly instead of relying on the base image
 # DL3041: distribution packages are not pinned; the image is rebuilt on every release and weekly in CI
-# hadolint ignore=DL3041
-RUN dnf install -y --setopt=install_weak_deps=False \
+# DL3039: dnf upgrade on purpose – the packages of the base image only change when Fedora publishes a new
+# fedora:<release> image, so without it a build ships their known vulnerabilities although the fixed packages
+# are already in the Fedora repositories
+# hadolint ignore=DL3039,DL3041
+RUN dnf upgrade -y --setopt=install_weak_deps=False \
+    && dnf install -y --setopt=install_weak_deps=False \
       postgresql \
       mariadb \
       mariadb-backup \
