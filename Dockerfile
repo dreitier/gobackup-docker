@@ -2,7 +2,7 @@
 
 # gobackup is built from source instead of using the upstream release binary, which is built with an old Go
 # and outdated dependencies. gobackup/go.mod pins the gobackup commit (updated together with GOBACKUP_VERSION
-# by .github/workflows/update-gobackup.yml) and the versions of all dependencies (updated by Dependabot).
+# by .github/workflows/update-gobackup.yml) and the versions of all dependencies (updated by Renovate).
 # The build stages run on the build platform and cross-compile; only the runtime image needs emulation.
 
 # gobackup source and all modules from the Go module proxy, verified against gobackup/go.sum

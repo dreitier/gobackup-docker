@@ -201,7 +201,7 @@ jobs:
           docker rm -f gobackup-run
 
       # CRITICAL/HIGH with a fix, SARIF to the Security tab (category trivy), exit code 0:
-      # reporting only (Security tab); gobackup's Go dependencies are kept current by Dependabot,
+      # reporting only (Security tab); gobackup's Go dependencies are kept current by Renovate,
       # remaining findings are mostly in Fedora packages (e.g. the MongoDB tools)
       - name: Scan image with Trivy
         uses: dreitier/shared-ci-components/trivy-scan@486b3fed3ce26e365ef8de6a17cde2ad86b4e269 # v1.3.0

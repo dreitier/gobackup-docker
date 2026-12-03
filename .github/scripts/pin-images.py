@@ -4,7 +4,7 @@
     FROM golang:1.26 AS builder   ->   FROM golang:1.26@sha256:<digest> AS builder
 
 Already pinned images are refreshed. Requires `docker buildx` (uses `docker buildx imagetools inspect`).
-Afterwards Dependabot keeps tags and digests up to date.
+Afterwards Renovate keeps tags and digests up to date.
 
 Usage: pin-images.py [Dockerfile]
 """
