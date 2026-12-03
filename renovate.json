@@ -69,31 +69,21 @@
       "enabled": false
     },
     {
-      "description": "PostgreSQL server of the end-to-end test (.github/workflows/ci.yml) stays on major 18: pg_dump in the image comes from Fedora and must not be older than the server – raise it by hand together with the Fedora release that ships the next PostgreSQL client",
-      "matchDatasources": [
-        "docker"
-      ],
-      "matchPackageNames": [
-        "postgres"
-      ],
-      "matchUpdateTypes": [
-        "major"
-      ],
-      "enabled": false
-    },
-    {
-      "description": "Fedora base image: the tag of the next release exists months before it is stable (46 was a beta on 2026-12-03) and the registry doesn't tell the two apart – a new major only becomes a PR after ticking it in the Dependency Dashboard. Digest updates of the current release come as usual",
+      "description": "Fedora base image and the PostgreSQL server of the end-to-end test (.github/workflows/ci.yml) move to a new major together, in one PR: pg_dump in the image comes from Fedora and must not be older than the server. The tag of the next Fedora release exists months before it is stable (46 was a beta on 2026-12-03) and the registry doesn't tell the two apart – so the PR is only created after ticking it in the Dependency Dashboard. build(deps): the new base image is released. Digest updates of the current Fedora release and PostgreSQL minor updates come as usual",
       "matchDatasources": [
         "docker"
       ],
       "matchPackageNames": [
         "fedora",
         "registry.fedoraproject.org/fedora",
-        "docker.io/library/fedora"
+        "docker.io/library/fedora",
+        "postgres"
       ],
       "matchUpdateTypes": [
         "major"
       ],
+      "groupName": "Fedora and PostgreSQL",
+      "semanticCommitType": "build",
       "dependencyDashboardApproval": true
     }
   ]
