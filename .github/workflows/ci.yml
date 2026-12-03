@@ -204,6 +204,6 @@ jobs:
       # reporting only (Security tab); gobackup's Go dependencies are kept current by Renovate,
       # remaining findings are mostly in Fedora packages (e.g. the MongoDB tools)
       - name: Scan image with Trivy
-        uses: dreitier/shared-ci-components/trivy-scan@58a8cb9e21175302f10c5254d74e55c9af22485e # v1.4.0
+        uses: dreitier/shared-ci-components/trivy-scan@b15be42fce572d52fd1825bbcc7f2274fca254ef # v1.4.2
         with:
           image: gobackup:ci
