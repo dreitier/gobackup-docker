@@ -57,7 +57,7 @@ RUN go mod edit -replace github.com/gobackup/gobackup=/src \
 # Runtime image: gobackup plus the client tools it shells out to (dump tools, compressors, openssl).
 # Fedora instead of Alpine: current PostgreSQL client from Fedora itself (PGDG has no Fedora aarch64 packages),
 # MongoDB ships RHEL packages that work on Fedora.
-FROM fedora:45@sha256:a7d72ba2745b100a3351087472e5ee7b2450af7cf331e7673007e3817612839c
+FROM fedora:46@sha256:78bb31de333664aa76c4bf54306791cd294c0bd4fbcfc4346e2286261de544c4
 
 LABEL org.opencontainers.image.source="https://github.com/dreitier/gobackup-docker" \
       org.opencontainers.image.description="gobackup with database client tools (PostgreSQL, MySQL/MariaDB, MongoDB, Redis, SQLite)" \
