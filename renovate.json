@@ -80,6 +80,21 @@
         "major"
       ],
       "enabled": false
+    },
+    {
+      "description": "Fedora base image: the tag of the next release exists months before it is stable (46 was a beta on 2026-12-03) and the registry doesn't tell the two apart – a new major only becomes a PR after ticking it in the Dependency Dashboard. Digest updates of the current release come as usual",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "fedora",
+        "registry.fedoraproject.org/fedora",
+        "docker.io/library/fedora"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "dependencyDashboardApproval": true
     }
   ]
 }
