@@ -116,6 +116,10 @@ jobs:
           context: .
           platforms: linux/amd64,linux/arm64
           push: false
+          # the weekly and the manual run build without the layer cache and write a fresh one: the package layer is
+          # otherwise reused for as long as the Dockerfile and the base image stay the same. Pull requests use the
+          # cache, so their packages are at most a week old
+          no-cache: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
