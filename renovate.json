@@ -36,6 +36,16 @@
       "groupName": "Go dependencies"
     },
     {
+      "description": "No major updates of Go modules: a new major is a different module path (…/v2), and gobackup's own code decides which one it imports – requiring it here changes nothing or breaks go mod tidy (replace directives)",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
+    },
+    {
       "description": "Pinned to a release commit by .github/workflows/update-gobackup.yml",
       "matchManagers": [
         "gomod"
