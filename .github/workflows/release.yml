@@ -46,7 +46,7 @@ jobs:
       # (tag x.y.z, CHANGELOG.md, GitHub release without PR comments)
       - name: Run semantic-release
         id: release
-        uses: dreitier/shared-ci-components/semantic-release@b15be42fce572d52fd1825bbcc7f2274fca254ef # v1.4.2
+        uses: dreitier/shared-ci-components/semantic-release@6f67ee127bb4c7bc5bf428b749f38903a9b0f7e5 # v1.5.1
         with:
           app-client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
           app-private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
@@ -134,7 +134,7 @@ jobs:
       # keyless Sigstore signatures (GitHub OIDC identity of this workflow), verifiable with `cosign verify`;
       # the provenance comes from actions/attest-build-provenance below
       - name: Sign images
-        uses: dreitier/shared-ci-components/cosign-sign@b15be42fce572d52fd1825bbcc7f2274fca254ef # v1.4.2
+        uses: dreitier/shared-ci-components/cosign-sign@6f67ee127bb4c7bc5bf428b749f38903a9b0f7e5 # v1.5.1
         with:
           images: |
             index.docker.io/dreitier/gobackup
@@ -166,12 +166,12 @@ jobs:
     steps:
       - name: Generate SBOM
         id: sbom
-        uses: dreitier/shared-ci-components/sbom@b15be42fce572d52fd1825bbcc7f2274fca254ef # v1.4.2
+        uses: dreitier/shared-ci-components/sbom@6f67ee127bb4c7bc5bf428b749f38903a9b0f7e5 # v1.5.1
         with:
           image: ghcr.io/dreitier/gobackup@${{ needs.image.outputs.digest }}
 
       - name: Upload to Dependency-Track
-        uses: dreitier/shared-ci-components/dependency-track-upload@b15be42fce572d52fd1825bbcc7f2274fca254ef # v1.4.2
+        uses: dreitier/shared-ci-components/dependency-track-upload@6f67ee127bb4c7bc5bf428b749f38903a9b0f7e5 # v1.5.1
         with:
           api-key: ${{ secrets.DEPENDENCYTRACK_API_KEY }}
           bom: ${{ steps.sbom.outputs.file }}
