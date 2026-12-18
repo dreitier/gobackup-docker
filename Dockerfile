@@ -6,7 +6,7 @@
 # The build stages run on the build platform and cross-compile; only the runtime image needs emulation.
 
 # gobackup source and all modules from the Go module proxy, verified against gobackup/go.sum
-FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:5f45016684b61f62471a0fb44e9f5db16a4583df2cd2897c8e601123415c124d AS source
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS source
 
 # never download another Go toolchain; the image must satisfy the go directive in gobackup/go.mod
 ENV GOTOOLCHAIN=local
