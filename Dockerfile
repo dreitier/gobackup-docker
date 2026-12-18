@@ -17,7 +17,7 @@ RUN go mod download \
     && chmod -R u+w /src
 
 # web UI, embedded into the binary (upstream builds it before `go build` as well, it's not in the Go module)
-FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:df75aada7d777a1df91caffb68473c444bd6c9704280d878e6d66b4f638a58d3 AS web
+FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS web
 
 # upstream maintains yarn.lock (its package-lock.json is out of date and fails `npm ci`).
 # yarn 1 from the npm registry, verified by SHA-512 (dist.integrity of the package) – not via corepack,
