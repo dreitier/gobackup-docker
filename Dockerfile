@@ -44,7 +44,7 @@ ARG TARGETOS
 ARG TARGETARCH
 # release tag of the commit pinned in gobackup/go.mod; updated by .github/workflows/update-gobackup.yml,
 # read by the release workflow for the image tag gobackup-vX.Y.Z and the label com.dreitier.gobackup.version
-ARG GOBACKUP_VERSION=v3.1.1
+ARG GOBACKUP_VERSION=v3.1.2
 
 COPY --from=web /src/web/dist /src/web/dist
 # build gobackup from the copy that contains the web UI, with the dependency versions of gobackup/go.mod;
