@@ -40,19 +40,19 @@ require (
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/cheggaaa/pb/v3 v3.3.0 // indirect
 	github.com/clipperhouse/uax29/v2 v2.7.0 // indirect
-	github.com/cloudwego/base64x v0.1.7 // indirect
-	github.com/cncf/xds/go v0.0.0-20261218164300-4d933fe32d2f // indirect
+	github.com/cloudwego/base64x v0.1.8 // indirect
+	github.com/cncf/xds/go v0.0.0-20261229163640-f084f7676d01 // indirect
 	github.com/cpuguy83/go-md2man/v2 v2.0.7 // indirect
 	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc // indirect
 	github.com/dustin/go-humanize v1.1.0 // indirect
-	github.com/envoyproxy/go-control-plane/envoy v1.40.1-0.20261228140055-1ac2994f9052 // indirect
+	github.com/envoyproxy/go-control-plane/envoy v1.40.1-0.20261230105944-371bba2ad004 // indirect
 	github.com/envoyproxy/protoc-gen-validate v1.3.4 // indirect
 	github.com/fatih/color v1.19.0 // indirect
 	github.com/felixge/httpsnoop v1.1.0 // indirect
 	github.com/fsnotify/fsnotify v1.10.1 // indirect
 	github.com/gabriel-vasile/mimetype v1.4.17 // indirect
 	github.com/gin-contrib/sse v1.2.1 // indirect
-	github.com/gin-contrib/static v1.1.11 // indirect
+	github.com/gin-contrib/static v1.1.12 // indirect
 	github.com/gin-gonic/gin v1.13.0 // indirect
 	github.com/go-co-op/gocron v1.37.0 // indirect
 	github.com/go-jose/go-jose/v4 v4.1.9 // indirect
