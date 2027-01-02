@@ -45,13 +45,13 @@ require (
 	github.com/cpuguy83/go-md2man/v2 v2.0.7 // indirect
 	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc // indirect
 	github.com/dustin/go-humanize v1.1.0 // indirect
-	github.com/envoyproxy/go-control-plane/envoy v1.40.1-0.20261230105944-371bba2ad004 // indirect
+	github.com/envoyproxy/go-control-plane/envoy v1.40.1-0.20270101002921-953ce525807a // indirect
 	github.com/envoyproxy/protoc-gen-validate v1.3.4 // indirect
 	github.com/fatih/color v1.19.0 // indirect
 	github.com/felixge/httpsnoop v1.1.0 // indirect
 	github.com/fsnotify/fsnotify v1.10.1 // indirect
 	github.com/gabriel-vasile/mimetype v1.4.17 // indirect
-	github.com/gin-contrib/sse v1.2.1 // indirect
+	github.com/gin-contrib/sse v1.3.0 // indirect
 	github.com/gin-contrib/static v1.1.12 // indirect
 	github.com/gin-gonic/gin v1.13.0 // indirect
 	github.com/go-co-op/gocron v1.37.0 // indirect
